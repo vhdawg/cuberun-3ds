@@ -6,7 +6,7 @@
     "file": "cuberun.unistore",
     "url": "https://raw.githubusercontent.com/vhdawg/cuberun-3ds/main/cuberun.unistore",
     "version": 3,
-    "revision": 1
+    "revision": 2
   },
   "storeContent": [
     {
@@ -14,8 +14,12 @@
         "title": "CUBE RUN",
         "author": "vhdawg, Claude and ChatGPT",
         "version": "1.1.0",
-        "category": ["game"],
-        "console": ["3DS"],
+        "category": [
+          "game"
+        ],
+        "console": [
+          "3DS"
+        ],
         "description": "Dodge falling cubes, level up with 21 abilities, beat Cube and Mirror bosses, and unlock skins in the shop.",
         "license": "",
         "last_updated": "2026-12-12"
@@ -23,9 +27,21 @@
       "CubeRun.3dsx": [
         {
           "type": "downloadFile",
-          "file": "https://github.com/vhdawg/cuberun-3ds/releases/latest/download/CubeRun.3dsx",
-          "output": "sdmc:/3ds/CubeRun.3dsx",
+          "file": "https://github.com/vhdawg/cuberun-3ds/releases/latest/download/CubeRun.zip",
+          "output": "sdmc:/CubeRun.zip",
           "message": "Downloading CUBE RUN..."
+        },
+        {
+          "type": "extractFile",
+          "file": "sdmc:/CubeRun.zip",
+          "input": "CubeRun.3dsx",
+          "output": "sdmc:/3ds/CubeRun.3dsx",
+          "message": "Installing CUBE RUN..."
+        },
+        {
+          "type": "deleteFile",
+          "file": "sdmc:/CubeRun.zip",
+          "message": "Cleaning up..."
         }
       ]
     }
